@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TMDB Movie Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="body">
+    <header class="header">
+      <div class="header-content">
+        <div class="left-side">
+          <a
+            href="#"
+            class="nav-icon"
+            id="burger-menu-btn"
+            aria-label="Toggle navigation menu"
+          >
+            <i class="fas fa-bars"></i>
+          </a>
+          <a href="#" class="logo-link">
+            <img src="assets/logo.svg" alt="TMDB Logo" class="logo" />
+          </a>
+
+          <nav class="main-nav">
+            <ul class="nav-links">
+              <li><a class="link" href="#">Movies</a></li>
+              <li><a class="link" href="#">TV Shows</a></li>
+              <li><a class="link" href="#">People</a></li>
+              <li><a class="link" href="#">More</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="action-nav">
+          <a href="#" class="nav-link">
+            <i class="fas fa-plus"></i>
+          </a>
+
+          <a href="#" class="lang-selector">EN</a>
+
+          <a href="#" class="nav-link">Login</a>
+
+          <a href="#" class="nav-link">Join TMDB</a>
+
+          <a
+            href="#"
+            class="nav-icon"
+            id="mobile-user-icon"
+            aria-label="Profile"
+          >
+            <i class="fas fa-user"></i>
+          </a>
+          <a href="#" class="nav-icon search-icon">
+            <i class="fas fa-search"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu-panel">
+      <nav class="mobile-nav-links">
+        <ul>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">TV Shows</a></li>
+          <li><a href="#">People</a></li>
+        </ul>
+        <ul>
+          <li><a href="#">Contribution Bible</a></li>
+          <li><a href="#">Discussions</a></li>
+          <li><a href="#">Leaderboard</a></li>
+          <li><a href="#">API</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+    <main class="content-wrapper">
+      <div class="header-title">
+        <h1>Popular Movies</h1>
+      </div>
+
+      <div class="container">
+        <aside class="sidebar">
+          <section class="panel collapsible-panel open" data-section="sort">
+            <div class="panel-header">
+              <h3>Sort</h3>
+              <i class="fas fa-chevron-down collapse-icon"></i>
+            </div>
+            <div class="panel-content">
+              <div class="control-group">
+                <label for="sort-options">Sort Results By</label>
+                <select id="sort-options" class="tmdb-select">
+                  <option value="popularity.desc">Popularity Descending</option>
+                  <option value="popularity.asc">Popularity Ascending</option>
+                  <option value="vote_average.desc">Rating Descending</option>
+                  <option value="vote_average.asc">Rating Ascending</option>
+                  <option value="release_date.desc">
+                    Release Date Descending
+                  </option>
+                  <option value="release_date.asc">
+                    Release Date Ascending
+                  </option>
+                  <option value="title.asc">Title (A-Z)</option>
+                  <option value="title.desc">Title (Z-A)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel collapsible-panel open" data-section="filters">
+            <div class="panel-header">
+              <h3>Filters</h3>
+              <i class="fas fa-chevron-down collapse-icon"></i>
+            </div>
+            <div class="panel-content filter-panel-content">
+              <div class="filter-section">
+                <h4>
+                  Show Me
+                  <i class="fas fa-question-circle" style="color: #7c7f83"></i>
+                </h4>
+                <div class="radio-group">
+                  <label
+                    ><input
+                      type="radio"
+                      name="show-me"
+                      value="everything"
+                      checked
+                    />
+                    Everything</label
+                  >
+                  <label
+                    ><input type="radio" name="show-me" value="unseen" /> Movies
+                    I Haven't Seen</label
+                  >
+                  <label
+                    ><input type="radio" name="show-me" value="seen" /> Movies I
+                    Have Seen</label
+                  >
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <h4>Release Dates</h4>
+                <div class="checkbox-control">
+                  <input type="checkbox" id="search-all-releases" checked />
+                  <label for="search-all-releases">Search all releases?</label>
+                </div>
+
+                <div id="advanced-release-options" style="display: none">
+                  <div class="checkbox-control">
+                    <input type="checkbox" id="search-all-countries" />
+                    <label for="search-all-countries"
+                      >Search all countries?</label
+                    >
+                  </div>
+
+                  <div id="country-select-container">
+                    <select id="country-select" class="tmdb-select">
+                      <option value="">Loading countries...</option>
+                    </select>
+                  </div>
+
+                  <hr class="filter-divider" />
+
+                  <div id="release-types-container">
+                    <div class="checkbox-control">
+                      <input
+                        type="checkbox"
+                        class="release-type-checkbox"
+                        id="release-theatrical-limited"
+                        value="4"
+                        checked
+                      />
+                      <label for="release-theatrical-limited"
+                        >Theatrical (limited)</label
+                      >
+                    </div>
+                    <div class="checkbox-control">
+                      <input
+                        type="checkbox"
+                        class="release-type-checkbox"
+                        id="release-theatrical"
+                        value="5"
+                        checked
+                      />
+                      <label for="release-theatrical">Theatrical</label>
+                    </div>
+                    <div class="checkbox-control">
+                      <input
+                        type="checkbox"
+                        class="release-type-checkbox"
+                        id="release-premiere"
+                        value="1"
+                        checked
+                      />
+                      <label for="release-premiere">Premiere</label>
+                    </div>
+                    <div class="checkbox-control">
+                      <input
+                        type="checkbox"
+                        class="release-type-checkbox"
+                        id="release-digital"
+                        value="3"
+                        checked
+                      />
+                      <label for="release-digital">Digital</label>
+                    </div>
+                    <div class="checkbox-control">
+                      <input
+                        type="checkbox"
+                        class="release-type-checkbox"
+                        id="release-physical"
+                        value="2"
+                        checked
+                      />
+                      <label for="release-physical">Physical</label>
+                    </div>
+                    <div class="checkbox-control">
+                      <input
+                        type="checkbox"
+                        class="release-type-checkbox"
+                        id="release-tv"
+                        value="6"
+                        checked
+                      />
+                      <label for="release-tv">TV</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="date-group">
+                  <div class="date-input-wrapper">
+                    <label for="date-from" class="date-from">from</label>
+                    <input
+                      type="date"
+                      class="date-input"
+                      id="date-from"
+                      placeholder="undefined"
+                    />
+                  </div>
+                  <div class="date-input-wrapper">
+                    <label for="date-to" class="date-to">to</label>
+                    <input
+                      type="date"
+                      class="date-input"
+                      id="date-to"
+                      placeholder="undefined"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <h4>Genres</h4>
+                <div id="genre-checkboxes" class="genre-tag-list">
+                  <p class="loading-genres">Loading genres...</p>
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <h4>Certification</h4>
+              </div>
+
+              <div class="filter-section">
+                <h4>Language <i class="fas fa-info-circle info-icon"></i></h4>
+                <div class="custom-select-wrapper" id="language-select-wrapper">
+                  <button
+                    class="custom-select-button"
+                    id="language-select-button"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span id="language-select-value">None Selected</span>
+                    <i class="fas fa-chevron-down custom-select-arrow"></i>
+                  </button>
+                  <div
+                    class="custom-select-panel"
+                    id="language-select-panel"
+                    role="listbox"
+                    style="display: none"
+                  >
+                    <div class="custom-select-search">
+                      <i class="fas fa-search"></i>
+                      <input
+                        type="text"
+                        id="language-search-input"
+                        placeholder="Filter"
+                      />
+                    </div>
+                    <ul
+                      class="custom-select-options"
+                      id="language-options-list"
+                    >
+                      <li
+                        class="option selected"
+                        role="option"
+                        data-value="none"
+                      >
+                        None Selected
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <h4>User Score</h4>
+                <div class="slider-labels">
+                  <span id="score-min-label">0</span>
+                  <span>5</span>
+                  <span id="score-max-label">10</span>
+                </div>
+                <div class="slider-wrapper">
+                  <div class="slider-track" id="score-track"></div>
+                  <input
+                    type="range"
+                    id="user-score-min"
+                    min="0"
+                    max="10"
+                    step="0.5"
+                    value="0"
+                  />
+                  <input
+                    type="range"
+                    id="user-score-max"
+                    min="0"
+                    max="10"
+                    step="0.5"
+                    value="10"
+                  />
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <h4>Minimum User Votes</h4>
+                <div class="slider-labels vote-labels">
+                  <span id="votes-min-label">0</span>
+                  <span>100</span><span>200</span><span>300</span
+                  ><span>400</span><span>500</span>
+                </div>
+                <div class="slider-wrapper">
+                  <div class="slider-track" id="votes-track"></div>
+                  <input
+                    type="range"
+                    id="min-votes-slider"
+                    min="0"
+                    max="500"
+                    step="10"
+                    value="0"
+                  />
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <h4>Runtime</h4>
+                <div class="slider-labels runtime-labels">
+                  <span id="runtime-min-label">0</span>
+                  <span>120</span><span>240</span>
+                  <span id="runtime-max-label">360</span>
+                </div>
+                <div class="slider-wrapper">
+                  <div class="slider-track" id="runtime-track"></div>
+                  <input
+                    type="range"
+                    id="runtime-min"
+                    min="0"
+                    max="360"
+                    step="15"
+                    value="0"
+                  />
+                  <input
+                    type="range"
+                    id="runtime-max"
+                    min="0"
+                    max="360"
+                    step="15"
+                    value="360"
+                  />
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <h4>Keywords</h4>
+                <div class="keyword-input-wrapper" id="keywords-wrapper">
+                  <ul class="keyword-tags-list" id="keyword-tags-list"></ul>
+                  <input
+                    type="text"
+                    placeholder="Filter by keywords..."
+                    class="keywords-input-field"
+                    id="keyword-input"
+                  />
+
+                  <i
+                    class="fas fa-times clear-all-keywords"
+                    id="clear-all-keywords-btn"
+                    style="display: none"
+                  ></i>
+
+                  <div
+                    class="keyword-suggestions-panel"
+                    id="keyword-suggestions-panel"
+                    style="display: none"
+                  >
+                    <ul id="keyword-suggestions-list"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <button id="search-button" class="apply-filter-btn">Search</button>
+        </aside>
+
+        <section class="movie-list-area">
+          <div id="movies-grid" class="movies-grid"></div>
+
+          <p
+            id="loading-indicator"
+            class="message-status"
+            style="display: none"
+          >
+            Loading more movies...
+          </p>
+          <p
+            id="error-message"
+            class="message-status error"
+            style="display: none"
+          >
+            Failed to load movies. Please try again.
+          </p>
+
+          <button
+            id="load-more-btn"
+            class="load-more-btn"
+            style="display: none"
+          >
+            Load More
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="single_column movie">
+      <nav>
+        <div class="join">
+          <img
+            src="assets/big_logo.svg"
+            alt="The Movie Database (TMDB)"
+            width="130"
+            height="94"
+          />
+
+          <a class="rounded" href="/signup">Join the Community</a>
+        </div>
+
+        <div>
+          <h3>The Basics</h3>
+          <ul>
+            <li><a href="/about">About TMDB</a></li>
+            <li><a href="/about/staying-in-touch">Contact Us</a></li>
+            <li>
+              <a href="https://developer.themoviedb.org/docs" target="_blank"
+                >API Documentation</a
+              >
+            </li>
+            <li><a href="/api-for-business">API for Business</a></li>
+            <li>
+              <a href="https://status.themoviedb.org/" target="_blank"
+                >System Status</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get Involved</h3>
+          <ul>
+            <li>
+              <a href="/bible"
+                ><span class="glyphicons glyphicons-asterisk"></span>
+                Contribution Bible</a
+              >
+            </li>
+            <li><a href="/movie/new">Add New Movie</a></li>
+            <li><a href="/tv/new">Add New TV Show</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Community</h3>
+          <ul>
+            <li>
+              <a href="/bible/general#674f287930fc85cab62597b4">Guidelines</a>
+            </li>
+            <li><a href="/discuss">Discussions</a></li>
+            <li><a href="/leaderboard">Leaderboard</a></li>
+            <li><a href="/talk">Support Forums</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="/terms-of-use">Terms of Use</a></li>
+            <li><a href="/api-terms-of-use">API Terms of Use</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/dmca-policy">DMCA Policy</a></li>
+          </ul>
+        </div>
+      </nav>
+    </footer>
+    <button id="sticky-search" class="sticky-search-btn" style="display: none">
+      Search
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
