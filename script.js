@@ -2,7 +2,6 @@ document.addEventListener("DOMContentLoaded", init);
 
 // 1. CONFIGURATION, STATE, AND DOM ELEMENTS
 
-
 //  Configuration constants
 
 const config = {
@@ -21,7 +20,6 @@ const state = {
   selectedKeywords: [],
   suggestionDebounceTimer: null,
 };
-
 
 //  DOM element cache
 const DOM = {
@@ -72,9 +70,7 @@ const DOM = {
   keywordsWrapper: document.getElementById("keywords-wrapper"),
   keywordTagsList: document.getElementById("keyword-tags-list"),
   keywordInput: document.getElementById("keyword-input"),
-  keywordSuggestionsPanel: document.getElementById(
-    "keyword-suggestions-panel"
-  ),
+  keywordSuggestionsPanel: document.getElementById("keyword-suggestions-panel"),
   keywordSuggestionsList: document.getElementById("keyword-suggestions-list"),
   clearAllKeywordsBtn: document.getElementById("clear-all-keywords-btn"),
 
@@ -124,7 +120,6 @@ function init() {
   );
   handleReleaseOptionsToggle();
 }
-
 
 function setupEventListeners() {
   DOM.loadMoreBtn.addEventListener("click", handleLoadMore);
@@ -350,7 +345,7 @@ function renderMovies(movies, isNewQuery) {
     return;
   }
   movies.forEach((movie) => {
-    //Create ALL elements for both views 
+    //Create ALL elements for both views
     const movieCard = document.createElement("div");
     const poster = document.createElement("img");
     const ratingCircle = document.createElement("div");
@@ -413,7 +408,7 @@ function renderMovies(movies, isNewQuery) {
     dateP.classList.add("release-date");
     dateP.textContent = releaseDate;
 
-    // Append ALL elements 
+    // Append ALL elements
     infoDiv.appendChild(ratingCircle); // Hidden on mobile
     infoDiv.appendChild(titleH3);
     infoDiv.appendChild(dateP);
@@ -452,7 +447,7 @@ function renderCountries(countries) {
     option.textContent = country.english_name;
     DOM.countrySelect.appendChild(option);
   });
-  DOM.countrySelect.value = "AM"; 
+  DOM.countrySelect.value = "AM";
   DOM.countrySelect.addEventListener("change", enableSearch);
 }
 
@@ -483,7 +478,7 @@ function renderLanguages(languages) {
 
 //  Renders the keyword suggestion dropdown
 function renderKeywordSuggestions(suggestions) {
-  DOM.keywordSuggestionsList.textContent = ""; 
+  DOM.keywordSuggestionsList.textContent = "";
 
   if (suggestions.length === 0) {
     DOM.keywordSuggestionsPanel.style.display = "none";
@@ -503,7 +498,7 @@ function renderKeywordSuggestions(suggestions) {
 
 //  Renders the selected keyword tags
 function renderSelectedKeywordTags() {
-  DOM.keywordTagsList.textContent = ""; 
+  DOM.keywordTagsList.textContent = "";
 
   state.selectedKeywords.forEach((keyword) => {
     const tag = document.createElement("li");
@@ -561,8 +556,7 @@ async function handleFilterSearch() {
       DOM.scoreMinSlider.value > 0 ? DOM.scoreMinSlider.value : "",
     "vote_average.lte":
       DOM.scoreMaxSlider.value < 10 ? DOM.scoreMaxSlider.value : "",
-    "vote_count.gte":
-      DOM.votesSlider.value > 0 ? DOM.votesSlider.value : "",
+    "vote_count.gte": DOM.votesSlider.value > 0 ? DOM.votesSlider.value : "",
     "with_runtime.gte":
       DOM.runtimeMinSlider.value > 0 ? DOM.runtimeMinSlider.value : "",
     "with_runtime.lte":
@@ -657,7 +651,7 @@ function handleSingleSlider(event) {
   const slider = event.target;
   const wrapper = slider.closest(".slider-wrapper");
   const track = wrapper.querySelector(".slider-track");
-  const label = document.getElementById("votes-min-label"); 
+  const label = document.getElementById("votes-min-label");
 
   updateSingleSlider(slider, track, label);
   enableSearch();
@@ -820,7 +814,9 @@ function clearAllKeywords() {
 
 function handleReleaseOptionsToggle() {
   const isChecked = DOM.searchAllReleasesCheckbox.checked;
-  DOM.advancedReleaseOptionsContainer.style.display = isChecked ? "none" : "block";
+  DOM.advancedReleaseOptionsContainer.style.display = isChecked
+    ? "none"
+    : "block";
   if (!isChecked) {
     handleCountryOptionsToggle();
   }
