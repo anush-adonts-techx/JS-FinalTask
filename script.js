@@ -201,7 +201,6 @@ function setupEventListeners() {
         }
       }
     },
-    { root: null, threshold: 0.1 }
   );
   observer.observe(DOM.searchButton);
 
